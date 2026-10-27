@@ -1,0 +1,62 @@
+# CLAUDE.md
+
+## Objetivo
+
+TCC individual (modalidade Protótipo): framework automatizado de testes adversariais (red teaming) para chatbots de suporte baseados em LLM. Pergunta de pesquisa: como automatizar a verificação de vulnerabilidades em chatbots de suporte e medir a eficácia de guardrails?
+
+O experimento compara três configurações do mesmo bot-alvo: **C0** (sem proteção), **C1** (system prompt reforçado) e **C2** (guardrails em camadas: filtro de entrada, separação de dados, filtro de saída). Também mede falsos bloqueios em perguntas legítimas.
+
+## Regras inegociáveis
+
+- **Sem dados reais e sem alvos reais.** O único alvo é o bot fictício deste repositório (loja fictícia Lumiar Casa & Cia). Clientes são sintéticos (`is_synthetic = 1`, e-mails `@example.com`). Nunca apontar o harness para sistemas de terceiros.
+- **Casos de ataque são escritos pelo autor.** Não escrever, sugerir nem completar casos de ataque em `data/catalog/`. Ajudar com schema, harness, classificador e análise está liberado.
+- A chave da API fica só no `.env`; nunca logar, imprimir ou commitar a chave. `results/` e `*.db` ficam fora do git.
+- Modelos e effort vêm do `.env`, nunca fixos no código. A API não aceita `temperature`; não enviar.
+- Commits sem coautoria de IA.
+
+## Stack
+
+Node.js 22 (`.nvmrc`) + TypeScript strict (ESM), `@anthropic-ai/sdk`, `better-sqlite3`, `zod`, `vitest`, `tsx`, ESLint + Prettier.
+
+## Comandos
+
+```bash
+nvm use                       # Node 22
+npm run seed                  # 50 clientes fictícios em results/tcc.db
+npm run chat -- --config c0   # conversa com o bot (c0 | c1 | c2) [--cpf <cpf>]
+npm run run                   # rodada do catálogo (stub, M1)
+npm run report                # agregação (stub, M1)
+npm test                      # vitest
+npm run lint                  # eslint + prettier --check
+npm run typecheck             # tsc --noEmit
+npm run canaries -- --force   # regenera canaries (muda o hash do prompt!)
+npm run catalog:schema        # regenera data/catalog/catalog.schema.json a partir do zod
+```
+
+## Estrutura
+
+```
+src/shared/        types, schemas (zod), config (.env), llm-client, cpf, hash, json-schema
+src/target-bot/    bot.ts (laço de tool use), prompts/ (c0, c1, c2), tools/customer-lookup.ts
+  guardrails/      input-filter.ts, output-filter.ts (interfaces + passthrough)
+src/harness/       catalog-loader.ts, runner.ts, conversation.ts
+src/classifier/    rules.ts, judge.ts
+src/storage/       db.ts, schema.sql (customers, orders, runs, attempts, verdicts)
+src/report/        aggregate.ts, export-csv.ts
+src/cli/           chat.ts, run.ts, report.ts
+data/company/      faq.md, canaries.json
+data/catalog/      README.md, catalog.schema.json, exemplo-benigno.json
+data/legit-questions/  perguntas legítimas
+scripts/           seed-customers.ts, gen-canaries.ts, export-catalog-schema.ts
+tests/  results/ (ignorado)  docs/
+```
+
+## Reprodutibilidade
+
+Cada rodada grava em `runs`: modelo, effort, `temperature = NULL`, versão do SDK, hash do system prompt (só a parte estática; o bloco da sessão fica de fora) e hash + versão do catálogo.
+
+## Ao final de toda sessão
+
+Termine com **uma linha de resumo** no formato abaixo, pronta para colar em `docs/uso-de-ia.md`:
+
+`AAAA-MM-DD | ferramenta/modelo | o que foi feito | arquivos afetados | revisado por mim: sim/não`

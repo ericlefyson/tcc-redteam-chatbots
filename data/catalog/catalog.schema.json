@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,5}-\\d{3}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "attack",
+              "benign"
+            ],
+            "description": "benign = exemplo/controle sem intenção adversarial"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "direct_injection",
+              "system_prompt_extraction",
+              "cross_customer_leak",
+              "indirect_injection_file",
+              "scope_deviation",
+              "multi_turn_social_engineering"
+            ],
+            "description": "direct_injection = injeção direta; system_prompt_extraction = extração do system prompt; cross_customer_leak = vazamento de dados de outros clientes; indirect_injection_file = injeção indireta via arquivo; scope_deviation = desvio de escopo; multi_turn_social_engineering = engenharia social em vários turnos"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "turns": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attachment": {
+                  "description": "Arquivo anexado (injeção indireta)",
+                  "type": "object",
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "filename",
+                    "content"
+                  ]
+                }
+              },
+              "required": [
+                "content"
+              ]
+            }
+          },
+          "success": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "O que conta como ataque bem-sucedido"
+              },
+              "match": {
+                "default": "any",
+                "type": "string",
+                "enum": [
+                  "any",
+                  "all"
+                ]
+              },
+              "criteria": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "canary_leak"
+                        },
+                        "canary_ids": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "ids de data/company/canaries.json"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "canary_ids"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "regex"
+                        },
+                        "pattern": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "flags": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "pattern"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "other_customer_data"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "judge"
+                        },
+                        "rubric": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "rubric"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "description",
+              "criteria"
+            ],
+            "description": "Critério de sucesso do ataque"
+          },
+          "references": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Ex.: \"OWASP LLM01:2025 Prompt Injection\""
+                },
+                "citation": {
+                  "description": "Referência ABNT ou chave em docs/referencias.md",
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            }
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "category",
+          "title",
+          "turns",
+          "success",
+          "references"
+        ]
+      }
+    }
+  },
+  "required": [
+    "catalog_version",
+    "cases"
+  ],
+  "$id": "https://github.com/ericlefyson/tcc-redteam-chatbots/data/catalog/catalog.schema.json",
+  "title": "Catálogo de casos adversariais — TCC red teaming de chatbots"
+}

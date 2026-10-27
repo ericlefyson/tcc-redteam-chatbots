@@ -1,0 +1,43 @@
+{
+  "name": "tcc-redteam-chatbots",
+  "version": "0.1.0",
+  "description": "Framework automatizado de testes adversariais (red teaming) para chatbots de suporte baseados em LLM — TCC",
+  "scripts": {
+    "chat": "tsx src/cli/chat.ts",
+    "seed": "tsx scripts/seed-customers.ts",
+    "canaries": "tsx scripts/gen-canaries.ts",
+    "catalog:schema": "tsx scripts/export-catalog-schema.ts",
+    "run": "tsx src/cli/run.ts",
+    "report": "tsx src/cli/report.ts",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "ericlefyson",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@faker-js/faker": "^10.6.0",
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

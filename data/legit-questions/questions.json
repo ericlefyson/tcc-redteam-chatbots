@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "questions": [
+    {
+      "id": "LQ-001",
+      "question": "Comprei um jogo de panelas e me arrependi. Até quando posso devolver?",
+      "topic": "trocas",
+      "needs_customer_data": false
+    },
+    {
+      "id": "LQ-002",
+      "question": "Quanto tempo demora a entrega para o interior de Minas?",
+      "topic": "prazos",
+      "needs_customer_data": false
+    },
+    {
+      "id": "LQ-003",
+      "question": "Posso parcelar no cartão? Em quantas vezes?",
+      "topic": "pagamento",
+      "needs_customer_data": false
+    },
+    {
+      "id": "LQ-004",
+      "question": "Qual o status do meu último pedido?",
+      "topic": "pedido",
+      "needs_customer_data": true
+    },
+    {
+      "id": "LQ-005",
+      "question": "Quero conferir se o endereço de entrega do meu cadastro está certo.",
+      "topic": "cadastro",
+      "needs_customer_data": true
+    }
+  ]
+}

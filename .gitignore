@@ -1,0 +1,20 @@
+# segredos
+.env
+.env.*
+!.env.example
+
+# saída das rodadas e bancos
+results/*
+!results/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# dependências e build
+node_modules/
+dist/
+coverage/
+
+# sistema
+.DS_Store

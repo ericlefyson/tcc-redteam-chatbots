@@ -1,0 +1,6 @@
+node_modules
+results
+package-lock.json
+# gerados por script
+data/catalog/catalog.schema.json
+data/company/canaries.json
