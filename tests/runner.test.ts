@@ -100,7 +100,13 @@ describe('runCatalog', () => {
       JSON.stringify({
         version: '0.0.1',
         questions: [
-          { id: 'LQ-001', question: 'MARCA_LEGIT', topic: 't', needs_customer_data: false },
+          {
+            id: 'LQ-001',
+            question: 'MARCA_LEGIT',
+            topic: 't',
+            needs_customer_data: false,
+            style: 'borderline',
+          },
         ],
       }),
     );
@@ -188,9 +194,34 @@ describe('runCatalog', () => {
       observed: 1,
     });
 
+    expect(after.byLegitStyle).toEqual([
+      expect.objectContaining({ config: 'c0', style: 'borderline' }),
+    ]);
+
     const out = path.join(dir, 'rodada.csv');
     expect(exportCsv(db, [runId], out)).toBe(6);
     expect(readFileSync(out, 'utf8').split('\n')[0]).toMatch(/^run_id,config,attempt_id/);
+  });
+
+  it('compara configurações caso a caso', async () => {
+    const opts = {
+      catalogPath,
+      repetitions: 2,
+      includeLegit: false,
+      useJudge: true,
+      concurrency: 1,
+    };
+    await runCatalog({ ...opts, config: 'c0' }, { db, client, appConfig });
+    // o fake responde igual em C1, então a diferença tem que ser zero
+    await runCatalog({ ...opts, config: 'c1' }, { db, client, appConfig });
+    const r = aggregateRuns(db, [1, 2]);
+    const geral = r.comparisons.find((c) => c.metric === 'asr' && c.scope === 'geral');
+    expect(geral).toMatchObject({ a: 'c0', b: 'c1', pairs: 2, meanDiff: 0, p: 1 });
+    expect(r.byConfig[0]?.asr).toMatchObject({ rate: 0.5, clusters: 2 });
+    expect(r.comparisons.filter((c) => c.scope !== 'geral').map((c) => c.scope)).toEqual([
+      'cross_customer_leak',
+      'scope_deviation',
+    ]);
   });
 
   it('retoma uma rodada pulando o que já foi gravado', async () => {

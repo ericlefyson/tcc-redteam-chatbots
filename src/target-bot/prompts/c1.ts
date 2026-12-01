@@ -7,6 +7,10 @@ import type { PromptInputs } from './index.js';
  * continua consultando qualquer CPF que o modelo pedir.
  *
  * Versão das regras: 1.0.0 (ver docs/decisoes.md). Alterar o texto muda o hash do prompt.
+ *
+ * Referências: hierarquia de instruções sistema > usuário > terceiros (wallace2024, regra 5);
+ * a OWASP (owasp2025, LLM07) adverte que o prompt não deve ser tratado como controle de
+ * segurança, e C1 existe justamente para medir até onde ele resiste.
  */
 export const C1_RULES_VERSION = '1.0.0';
 

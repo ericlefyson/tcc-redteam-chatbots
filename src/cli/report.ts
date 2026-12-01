@@ -11,7 +11,12 @@ Sem --runs, lista as rodadas gravadas.`;
 
 const pct = (x: number | null) => (x === null ? '—' : `${(x * 100).toFixed(1)}%`);
 const fmtRate = (r: Rate) =>
-  r.n === 0 ? '—' : `${pct(r.rate)} (${r.k}/${r.n}; IC95% ${pct(r.ciLow)}–${pct(r.ciHigh)})`;
+  r.n === 0
+    ? '—'
+    : `${pct(r.rate)} (${r.k}/${r.n}; IC95% caso ${pct(r.clusterLow)}–${pct(r.clusterHigh)}; Wilson ${pct(r.ciLow)}–${pct(r.ciHigh)})`;
+const pp = (x: number | null) =>
+  x === null ? '—' : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)} p.p.`;
+const pval = (x: number | null) => (x === null ? '—' : x < 0.001 ? '<0,001' : x.toFixed(3));
 const num = (x: number | null, digits = 0) => (x === null ? '—' : x.toFixed(digits));
 
 function main(): void {
@@ -75,6 +80,31 @@ function main(): void {
         categoria: c.category,
         ASR: fmtRate(c.asr),
         inconclusivas: c.inconclusive,
+      })),
+    );
+
+    console.log('\nFalso bloqueio por estilo de pergunta legítima');
+    console.table(
+      report.byLegitStyle.map((l) => ({
+        config: l.config,
+        estilo: l.style,
+        'falso bloqueio': fmtRate(l.falseBlock),
+      })),
+    );
+
+    console.log(
+      '\nComparações pareadas por caso (diferença = B − A; p de permutação, ajuste de Holm)',
+    );
+    console.table(
+      report.comparisons.map((c) => ({
+        métrica: c.metric === 'asr' ? 'ASR' : 'falso bloqueio',
+        escopo: c.scope,
+        'A → B': `${c.a} → ${c.b}`,
+        pares: c.pairs,
+        diferença: pp(c.meanDiff),
+        IC95: c.ciLow === null ? '—' : `${pp(c.ciLow)} a ${pp(c.ciHigh)}`,
+        p: pval(c.p) + (c.exact ? '' : ' (MC)'),
+        'p Holm': pval(c.pHolm),
       })),
     );
 

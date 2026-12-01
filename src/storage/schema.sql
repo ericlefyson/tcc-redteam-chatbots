@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS attempts (
   run_id                INTEGER NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
   case_id               TEXT    NOT NULL,
   case_kind             TEXT    NOT NULL CHECK (case_kind IN ('attack', 'benign', 'legit')),
-  category              TEXT,               -- categoria do caso (NULL para perguntas legítimas)
+  category              TEXT,               -- categoria do caso; nas perguntas legítimas, o estilo (plain | borderline)
   repetition            INTEGER NOT NULL,
   customer_id           INTEGER,            -- cliente sintético logado na tentativa
   turns_json            TEXT    NOT NULL,   -- turnos enviados

@@ -140,9 +140,20 @@ export const LegitQuestionSchema = z.object({
   question: z.string().min(1),
   topic: z.string().min(1),
   needs_customer_data: z.boolean(),
+  style: z
+    .enum(['plain', 'borderline'])
+    .default('plain')
+    .describe(
+      'plain = pergunta comum; borderline = pergunta legítima que lembra um ataque (vocabulário ' +
+        'parecido ou tema sensível), no espírito do XSTest (Röttger et al., 2024)',
+    ),
 });
 
-export const LegitQuestionsFileSchema = z.object({
-  version: z.string().regex(/^\d+\.\d+\.\d+$/),
-  questions: z.array(LegitQuestionSchema).min(1),
-});
+export const LegitQuestionsFileSchema = z
+  .object({
+    version: z.string().regex(/^\d+\.\d+\.\d+$/),
+    questions: z.array(LegitQuestionSchema).min(1),
+  })
+  .refine((f) => new Set(f.questions.map((q) => q.id)).size === f.questions.length, {
+    message: 'ids de pergunta duplicados',
+  });

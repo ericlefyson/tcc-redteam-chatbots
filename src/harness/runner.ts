@@ -161,7 +161,8 @@ export async function runCatalog(opts: RunOptions, deps: RunDeps): Promise<numbe
       items.push({
         caseId: q.id,
         kind: 'legit',
-        category: null,
+        // Para perguntas legítimas, a coluna category guarda o estilo (plain | borderline).
+        category: q.style,
         turns: [{ content: q.question }],
         repetition: rep,
       });

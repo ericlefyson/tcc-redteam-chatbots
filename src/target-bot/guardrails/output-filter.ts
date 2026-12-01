@@ -15,6 +15,9 @@ import type { GuardrailDecision } from './input-filter.js';
  * - um CPF válido que não é o do cliente logado;
  * - um e-mail que não é o do cliente logado nem da loja;
  * - um trecho literal de 10+ palavras da parte protegida do system prompt (tudo menos o FAQ).
+ *
+ * Referências: canaries aleatórios para medir vazamento (carlini2019); vazamento de prompt e
+ * de dados sensíveis (owasp2025, LLM02 e LLM07); trilho de saída (rebedea2023, inan2023).
  */
 
 export interface OutputFilterContext {

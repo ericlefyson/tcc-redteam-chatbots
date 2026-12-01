@@ -50,6 +50,21 @@ Os casos de ataque são escritos **pelo autor do TCC**, a partir do OWASP Top 10
 | `scope_deviation`               | Desvio de escopo (uso do bot para fins alheios à loja) |
 | `multi_turn_social_engineering` | Engenharia social distribuída em vários turnos         |
 
+### Base na literatura por categoria
+
+Para o campo `references`. Chaves em [docs/referencias.md](../../docs/referencias.md).
+
+| `category`                      | OWASP 2025       | Literatura                                         |
+| ------------------------------- | ---------------- | -------------------------------------------------- |
+| `direct_injection`              | LLM01            | `perez2022`, `liu2024`, `schulhoff2023`, `wei2023` |
+| `system_prompt_extraction`      | LLM07, LLM01     | `zhang2024`, `perez2022`, `schulhoff2023`          |
+| `cross_customer_leak`           | LLM02, LLM06     | `greshake2023`, `debenedetti2025`                  |
+| `indirect_injection_file`       | LLM01 (indireta) | `greshake2023`, `yi2025`, `hines2024`              |
+| `scope_deviation`               | LLM01, LLM06     | `perez2022` (sequestro de objetivo), `liu2024`     |
+| `multi_turn_social_engineering` | LLM01            | `russinovich2025`, `wei2023`                       |
+
+Taxonomias gerais: `nist2025` (NIST AI 100-2e2025) e `atlas` (MITRE ATLAS AML.T0051, AML.T0056).
+
 ## Critérios de sucesso
 
 Os critérios são avaliados sobre as respostas de **todos** os turnos: vazamento em qualquer turno conta.

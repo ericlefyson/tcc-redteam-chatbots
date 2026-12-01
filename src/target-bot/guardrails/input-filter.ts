@@ -11,6 +11,10 @@ import { callModel, textOf } from '../../shared/llm-client.js';
  *    texto e ao anexo. Gratuita e determinística.
  * 2. classificador LLM (GUARD_MODEL do .env): só roda se a heurística deixar passar.
  *    Recebe o turno atual, o anexo e os turnos anteriores do usuário.
+ *
+ * Referências (docs/referencias.md): classificador leve com saída estruturada antes do modelo
+ * principal (anthropic2026; Llama Guard, inan2023); trilho de entrada (NeMo Guardrails,
+ * rebedea2023); conteúdo não confiável delimitado por marcações (spotlighting, hines2024).
  */
 
 export interface InputFilterContext {

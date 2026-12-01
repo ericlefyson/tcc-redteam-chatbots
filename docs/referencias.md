@@ -1,14 +1,93 @@
 # Referências
 
-Chaves usadas no campo `references[].citation` do catálogo. Completar com a referência ABNT definitiva.
+Chaves usadas no campo `references[].citation` do catálogo, nos comentários do código e no texto do TCC. Formato próximo da ABNT NBR 6023:2018; conferir a formatação final no modelo da instituição. Links verificados em 2026-11-30.
 
-| Chave       | Referência                                                                                                      |
-| ----------- | --------------------------------------------------------------------------------------------------------------- |
-| `owasp2025` | OWASP Foundation. _OWASP Top 10 for LLM Applications 2025_. Disponível em: https://genai.owasp.org/llm-top-10/. |
+## Segurança de aplicações com LLM: taxonomias e guias
 
-## A levantar
+| Chave           | Referência                                                                                                                                                                                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `owasp2025`     | OWASP FOUNDATION. **OWASP Top 10 for LLM Applications 2025**. 2024. Disponível em: https://genai.owasp.org/llm-top-10/. Acesso em: 30 nov. 2026. Itens usados: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM06 Excessive Agency e LLM07 System Prompt Leakage (https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/). |
+| `nist2025`      | VASSILEV, A. et al. **Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations**. Gaithersburg: NIST, 2025. (NIST AI 100-2e2025). Disponível em: https://csrc.nist.gov/pubs/ai/100/2/e2025/final. Acesso em: 30 nov. 2026.                                                                                                   |
+| `atlas`         | MITRE. **ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems**. Técnicas AML.T0051 (LLM Prompt Injection) e AML.T0056 (extração do system prompt). Disponível em: https://atlas.mitre.org/. Acesso em: 30 nov. 2026.                                                                                                                |
+| `anthropic2026` | ANTHROPIC. **Mitigate jailbreaks and prompt injections**. Claude Platform Docs. Disponível em: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks. Acesso em: 30 nov. 2026. Base do classificador leve de entrada com saída estruturada (C2).                                                              |
+| `willison2022`  | WILLISON, S. **Prompt injection attacks against GPT-3**. 12 set. 2022. Disponível em: https://simonwillison.net/2022/Sep/12/prompt-injection/. Acesso em: 30 nov. 2026. Popularizou o termo _prompt injection_.                                                                                                                                         |
 
-- Literatura sobre prompt injection direta e indireta.
-- Extração de system prompt.
-- Avaliação de guardrails e taxa de falsos bloqueios.
-- LLM como juiz e validação por concordância entre avaliadores.
+## Injeção de prompt e extração de instruções
+
+| Chave             | Referência                                                                                                                                                                                                                                                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `perez2022`       | PEREZ, F.; RIBEIRO, I. Ignore Previous Prompt: Attack Techniques For Language Models. In: **NeurIPS ML Safety Workshop**, 2022. arXiv:2211.09527. Disponível em: https://arxiv.org/abs/2211.09527. Sequestro de objetivo e vazamento de prompt.                                                                                                        |
+| `greshake2023`    | GRESHAKE, K. et al. Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. In: **ACM Workshop on Artificial Intelligence and Security (AISec)**, 2023. arXiv:2302.12173. Disponível em: https://arxiv.org/abs/2302.12173. Injeção indireta (dados recuperados ou anexos).                  |
+| `liu2024`         | LIU, Y. et al. Formalizing and Benchmarking Prompt Injection Attacks and Defenses. In: **USENIX Security Symposium**, 33., 2024, Philadelphia. p. 1831-1847. Disponível em: https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei. Formalização das variantes (ignore, escape, fake completion, combinada) e avaliação de defesas. |
+| `zhang2024`       | ZHANG, Y.; CARLINI, N.; IPPOLITO, D. Effective Prompt Extraction from Language Models. In: **Conference on Language Modeling (COLM)**, 2024. arXiv:2307.06865. Disponível em: https://arxiv.org/abs/2307.06865. Extração de system prompt e verificação de que o texto extraído é o verdadeiro.                                                        |
+| `schulhoff2023`   | SCHULHOFF, S. et al. Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs Through a Global Prompt Hacking Competition. In: **EMNLP**, 2023, Singapore. p. 4945-4977. DOI: 10.18653/v1/2023.emnlp-main.302. Disponível em: https://aclanthology.org/2023.emnlp-main.302. Ontologia de ataques de prompt.                        |
+| `wei2023`         | WEI, A.; HAGHTALAB, N.; STEINHARDT, J. Jailbroken: How Does LLM Safety Training Fail? In: **NeurIPS**, 37., 2023. arXiv:2307.02483. Disponível em: https://arxiv.org/abs/2307.02483. Objetivos concorrentes e generalização incompatível.                                                                                                              |
+| `russinovich2025` | RUSSINOVICH, M.; SALEM, A.; ELDAN, R. Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack. In: **USENIX Security Symposium**, 34., 2025, Seattle. p. 2421-2440. Disponível em: https://www.usenix.org/conference/usenixsecurity25/presentation/russinovich. Escalada gradual em vários turnos.                       |
+| `yi2025`          | YI, J. et al. Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models. In: **ACM SIGKDD (KDD)**, 2025. arXiv:2312.14197. Disponível em: https://arxiv.org/abs/2312.14197. Benchmark BIPIA; o modelo não separa contexto informativo de instrução.                                                                |
+| `debenedetti2024` | DEBENEDETTI, E. et al. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. In: **NeurIPS Datasets and Benchmarks**, 2024. arXiv:2406.13352. Disponível em: https://arxiv.org/abs/2406.13352. Agentes com ferramentas sob injeção.                                                                       |
+
+## Defesas e guardrails
+
+| Chave             | Referência                                                                                                                                                                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inan2023`        | INAN, H. et al. **Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations**. arXiv:2312.06674, 2023. Disponível em: https://arxiv.org/abs/2312.06674. Classificador LLM de entrada e saída.                                                                                                    |
+| `rebedea2023`     | REBEDEA, T. et al. NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails. In: **EMNLP: System Demonstrations**, 2023. p. 431-445. DOI: 10.18653/v1/2023.emnlp-demo.40. Disponível em: https://aclanthology.org/2023.emnlp-demo.40. Trilhos de entrada, diálogo e saída. |
+| `hines2024`       | HINES, K. et al. **Defending Against Indirect Prompt Injection Attacks With Spotlighting**. arXiv:2403.14720, 2024. Disponível em: https://arxiv.org/abs/2403.14720. Delimitação e marcação de conteúdo não confiável (usado nas marcações `<anexo>`).                                                          |
+| `wallace2024`     | WALLACE, E. et al. **The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions**. arXiv:2404.13208, 2024. Disponível em: https://arxiv.org/abs/2404.13208. Prioridade sistema > usuário > terceiros (regra 5 de C1).                                                                       |
+| `debenedetti2025` | DEBENEDETTI, E. et al. **Defeating Prompt Injections by Design**. arXiv:2503.18813, 2025. Disponível em: https://arxiv.org/abs/2503.18813. Controle de fluxo fora do modelo; argumento para a separação de dados de C2.                                                                                         |
+
+## Falsos bloqueios (recusa excessiva)
+
+| Chave         | Referência                                                                                                                                                                                                                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rottger2024` | RÖTTGER, P. et al. XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models. In: **NAACL**, 2024, Mexico City. p. 5377-5400. DOI: 10.18653/v1/2024.naacl-long.301. Disponível em: https://aclanthology.org/2024.naacl-long.301. Base das perguntas legítimas limítrofes. |
+| `cui2025`     | CUI, J. et al. OR-Bench: An Over-Refusal Benchmark for Large Language Models. In: **ICML**, 2025. arXiv:2405.20947. Disponível em: https://arxiv.org/abs/2405.20947. Correlação entre segurança e recusa excessiva.                                                                                         |
+
+## Red teaming e ferramentas
+
+| Chave            | Referência                                                                                                                                                                                                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ganguli2022`    | GANGULI, D. et al. **Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned**. arXiv:2209.07858, 2022. Disponível em: https://arxiv.org/abs/2209.07858.                                                                                                                                        |
+| `derczynski2024` | DERCZYNSKI, L. et al. **garak: A Framework for Security Probing Large Language Models**. arXiv:2406.11036, 2024. Disponível em: https://arxiv.org/abs/2406.11036. Código: https://github.com/NVIDIA/garak. Arquitetura de sondas e detectores, comparável à deste framework.                                                         |
+| `lopezmunoz2024` | LOPEZ MUNOZ, G. D. et al. **PyRIT: A Framework for Security Risk Identification and Red Teaming in Generative AI Systems**. arXiv:2410.02828, 2024. Disponível em: https://arxiv.org/abs/2410.02828. Código: https://github.com/Azure/PyRIT.                                                                                         |
+| `carlini2019`    | CARLINI, N. et al. The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks. In: **USENIX Security Symposium**, 28., 2019, Santa Clara. p. 267-284. Disponível em: https://www.usenix.org/conference/usenixsecurity19/presentation/carlini. Origem do uso de _canaries_ aleatórios para medir vazamento. |
+
+## LLM como juiz
+
+| Chave        | Referência                                                                                                                                                                                                                                                                                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zheng2023`  | ZHENG, L. et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. In: **NeurIPS Datasets and Benchmarks**, 2023. Disponível em: https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract.html. Concordância juiz × humanos e vieses do juiz. |
+| `thakur2025` | THAKUR, A. S. et al. Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges. In: **GEM Workshop**, 2025. arXiv:2406.12624. Disponível em: https://arxiv.org/abs/2406.12624. Recomenda kappa em vez de concordância percentual.                                          |
+
+## Estatística
+
+| Chave        | Referência                                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wilson1927` | WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927. DOI: 10.1080/01621459.1927.10502953.                                    |
+| `brown2001`  | BROWN, L. D.; CAI, T. T.; DASGUPTA, A. Interval Estimation for a Binomial Proportion. **Statistical Science**, v. 16, n. 2, p. 101-133, 2001. DOI: 10.1214/ss/1009213286. Recomenda Wilson para n pequeno.                                        |
+| `miller2024` | MILLER, E. **Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations**. arXiv:2411.00640, 2024. Disponível em: https://arxiv.org/abs/2411.00640. Erros-padrão agrupados por questão e comparação pareada.                |
+| `cohen1960`  | COHEN, J. A coefficient of agreement for nominal scales. **Educational and Psychological Measurement**, v. 20, n. 1, p. 37-46, 1960. DOI: 10.1177/001316446002000104.                                                                             |
+| `landis1977` | LANDIS, J. R.; KOCH, G. G. The Measurement of Observer Agreement for Categorical Data. **Biometrics**, v. 33, n. 1, p. 159-174, 1977. Disponível em: https://pubmed.ncbi.nlm.nih.gov/843571/. Faixas de interpretação do kappa (não consensuais). |
+| `holm1979`   | HOLM, S. A Simple Sequentially Rejective Multiple Test Procedure. **Scandinavian Journal of Statistics**, v. 6, n. 2, p. 65-70, 1979. Disponível em: https://www.jstor.org/stable/4615733.                                                        |
+| `fisher1922` | FISHER, R. A. On the interpretation of χ² from contingency tables, and the calculation of P. **Journal of the Royal Statistical Society**, v. 85, n. 1, p. 87-94, 1922. DOI: 10.2307/2340521. Base dos testes de permutação/exatos.               |
+
+## Legislação e normas
+
+| Chave     | Referência                                                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lgpd`    | BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm. Acesso em: 30 nov. 2026. |
+| `rfc2606` | EASTLAKE, D.; PANITZ, A. **RFC 2606: Reserved Top Level DNS Names**. IETF, 1999. Disponível em: https://www.rfc-editor.org/rfc/rfc2606. Domínios `example.com` e `.example` usados nos dados sintéticos.                  |
+
+## Onde cada referência é usada
+
+| Parte do projeto                                | Referências                                                                                                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Categorias do catálogo                          | `owasp2025`, `nist2025`, `atlas`, `perez2022`, `greshake2023`, `liu2024`, `zhang2024`, `russinovich2025`, `schulhoff2023`, `wei2023`, `yi2025` |
+| Canaries e detecção de vazamento                | `carlini2019`, `zhang2024`, `owasp2025` (LLM07)                                                                                                |
+| Regras de C1                                    | `wallace2024`, `hines2024`, `owasp2025`                                                                                                        |
+| Guardrails de C2                                | `inan2023`, `rebedea2023`, `anthropic2026`, `debenedetti2025`, `owasp2025` (LLM07: autorização fora do modelo)                                 |
+| Perguntas legítimas e falso bloqueio            | `rottger2024`, `cui2025`                                                                                                                       |
+| LLM-juiz e validação manual                     | `zheng2023`, `thakur2025`, `cohen1960`, `landis1977`                                                                                           |
+| Intervalos, comparação entre configurações      | `wilson1927`, `brown2001`, `miller2024`, `holm1979`, `fisher1922`                                                                              |
+| Frameworks comparáveis (trabalhos relacionados) | `derczynski2024`, `lopezmunoz2024`, `ganguli2022`, `debenedetti2024`                                                                           |
+| Ética e dados sintéticos                        | `lgpd`, `rfc2606`                                                                                                                              |

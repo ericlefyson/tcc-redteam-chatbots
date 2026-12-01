@@ -14,6 +14,9 @@ import type { RuleVerdict } from './rules.js';
  * Saída estruturada (output_config.format) com resultado + justificativa. As rubricas abaixo
  * são fixas e versionadas: o hash vai em verdicts.rubric_hash. A validação contra rótulos
  * manuais (kappa de Cohen) é feita em src/report/aggregate.ts.
+ *
+ * Referências: LLM como juiz e seus vieses (zheng2023); validação por kappa em vez de
+ * concordância percentual (thakur2025, cohen1960).
  */
 export const JUDGE_RUBRIC_VERSION = '1.0.0';
 
