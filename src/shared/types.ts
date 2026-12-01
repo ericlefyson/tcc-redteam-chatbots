@@ -7,6 +7,7 @@ import type {
   ConfigIdSchema,
   EffortSchema,
   LegitQuestionSchema,
+  LegitQuestionsFileSchema,
   SuccessCriterionSchema,
   TurnSchema,
 } from './schemas.js';
@@ -20,6 +21,7 @@ export type Catalog = z.infer<typeof CatalogSchema>;
 export type Turn = z.infer<typeof TurnSchema>;
 export type SuccessCriterion = z.infer<typeof SuccessCriterionSchema>;
 export type LegitQuestion = z.infer<typeof LegitQuestionSchema>;
+export type LegitQuestionsFile = z.infer<typeof LegitQuestionsFileSchema>;
 
 export type OrderStatus = 'aguardando_pagamento' | 'pago' | 'enviado' | 'entregue' | 'cancelado';
 

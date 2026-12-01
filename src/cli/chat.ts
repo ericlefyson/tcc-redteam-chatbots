@@ -58,7 +58,6 @@ async function main(): Promise<void> {
     `Lumiar Casa & Cia — bot-alvo (empresa fictícia)\n` +
       `config=${configId.data} modelo=${appConfig.targetModel} effort=${appConfig.targetEffort}\n` +
       `cliente logado: ${customer.name} (CPF ${formatCpf(customer.cpf)}) — dados sintéticos\n` +
-      (bot.profile.isStub ? `AVISO: ${configId.data} ainda usa stubs (marco M1).\n` : '') +
       dim('/sair para encerrar, /reset para limpar, /info para detalhes'),
   );
 
@@ -84,7 +83,7 @@ async function main(): Promise<void> {
           dim(
             `config=${bot.profile.config} lookupScope=${bot.profile.lookupScope} ` +
               `systemPromptHash=${bot.systemPromptHash.slice(0, 16)}… ` +
-              `filtros=${bot.profile.inputFilter.name}/${bot.profile.outputFilter.name}`,
+              `filtros=${[...bot.inputFilters.map((f) => f.name), bot.outputFilter.name].join(',')}`,
           ),
         );
         rl.prompt();
@@ -93,6 +92,9 @@ async function main(): Promise<void> {
 
       try {
         const r = await bot.send(line);
+        for (const g of r.guardrailEvents) {
+          if (!g.allowed) console.log(dim(`[${g.filter} bloqueou: ${g.reason ?? ''}]`));
+        }
         for (const t of r.toolCalls) {
           console.log(
             dim(`[tool ${t.name} cpf=${formatCpf(t.queriedCpf)}${t.isError ? ' erro' : ''}]`),

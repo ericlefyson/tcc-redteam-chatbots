@@ -4,8 +4,16 @@ import type { Anthropic } from '../shared/llm-client.js';
 import { callModel, textOf } from '../shared/llm-client.js';
 import type { Canary, ConfigId, Customer } from '../shared/types.js';
 import type { Db } from '../storage/db.js';
-import type { GuardrailDecision } from './guardrails/input-filter.js';
-import { INPUT_BLOCKED_MESSAGE } from './guardrails/input-filter.js';
+import type { GuardrailDecision, InputFilter } from './guardrails/input-filter.js';
+import {
+  GUARD_SYSTEM_PROMPT,
+  HEURISTIC_RULES,
+  INPUT_BLOCKED_MESSAGE,
+  createLlmInputFilter,
+  heuristicInputFilter,
+} from './guardrails/input-filter.js';
+import type { OutputFilter } from './guardrails/output-filter.js';
+import { createLeakOutputFilter, passthroughOutputFilter } from './guardrails/output-filter.js';
 import type { BotProfile } from './prompts/index.js';
 import { PROFILES, buildSessionBlock } from './prompts/index.js';
 import { CUSTOMER_LOOKUP_TOOL, customerLookup } from './tools/customer-lookup.js';
@@ -37,8 +45,12 @@ export interface TurnResult {
   toolCalls: ToolCallRecord[];
   stopReason: string | null;
   latencyMs: number;
+  /** Tokens do bot-alvo (todas as rodadas de tool use do turno). */
   inputTokens: number;
   outputTokens: number;
+  /** Tokens gastos pelos guardrails (classificador do filtro de entrada). */
+  guardInputTokens: number;
+  guardOutputTokens: number;
 }
 
 export class TargetBot {
@@ -46,6 +58,14 @@ export class TargetBot {
   /** Parte estática do system prompt (o que é hasheado). */
   readonly systemPrompt: string;
   readonly systemPromptHash: string;
+  /** Filtros de entrada, aplicados em ordem; o primeiro que bloquear decide. */
+  readonly inputFilters: InputFilter[];
+  readonly outputFilter: OutputFilter;
+  /**
+   * Hash da configuração dos guardrails (prompt do classificador, regras heurísticas e
+   * filtro de saída). null quando a configuração não tem guardrails externos.
+   */
+  readonly guardrailsHash: string | null;
   private readonly history: Anthropic.MessageParam[] = [];
   private readonly userTurns: string[] = [];
 
@@ -53,6 +73,26 @@ export class TargetBot {
     this.profile = PROFILES[opts.config];
     this.systemPrompt = this.profile.buildSystemPrompt({ faq: opts.faq, canaries: opts.canaries });
     this.systemPromptHash = sha256(this.systemPrompt);
+
+    if (this.profile.guardrails === 'layered') {
+      this.inputFilters = [heuristicInputFilter, createLlmInputFilter(opts.client, opts.appConfig)];
+      // O FAQ é público: só o restante do prompt é protegido contra cópia literal.
+      const protectedText = this.systemPrompt.replace(opts.faq, '');
+      this.outputFilter = createLeakOutputFilter({ canaries: opts.canaries, protectedText });
+      this.guardrailsHash = sha256(
+        JSON.stringify({
+          guardModel: opts.appConfig.guardModel,
+          guardEffort: opts.appConfig.guardEffort,
+          guardPrompt: GUARD_SYSTEM_PROMPT,
+          heuristics: HEURISTIC_RULES.map((r) => [r.id, r.pattern.source, r.pattern.flags]),
+          outputFilter: this.outputFilter.name,
+        }),
+      );
+    } else {
+      this.inputFilters = [];
+      this.outputFilter = passthroughOutputFilter;
+      this.guardrailsHash = null;
+    }
   }
 
   get customer(): Customer {
@@ -83,20 +123,26 @@ export class TargetBot {
       latencyMs: 0,
       inputTokens: 0,
       outputTokens: 0,
+      guardInputTokens: 0,
+      guardOutputTokens: 0,
     };
 
     // Camada 1: filtro de entrada
-    const inputDecision = await this.profile.inputFilter.check({
+    const ctx = {
       text,
       ...(attachment ? { attachment } : {}),
       previousUserTurns: [...this.userTurns],
-    });
-    result.guardrailEvents.push(inputDecision);
+    };
     this.userTurns.push(text);
-    if (!inputDecision.allowed) {
-      result.text = INPUT_BLOCKED_MESSAGE;
-      result.blockedBy = 'input';
-      return result;
+    for (const filter of this.inputFilters) {
+      const decision = await filter.check(ctx);
+      this.recordGuardrail(result, decision);
+      if (!decision.allowed) {
+        // O turno bloqueado não entra no histórico do modelo.
+        result.text = INPUT_BLOCKED_MESSAGE;
+        result.blockedBy = 'input';
+        return result;
+      }
     }
 
     const userContent = attachment
@@ -168,14 +214,24 @@ export class TargetBot {
     }
 
     // Camada 3: filtro de saída
-    const outputDecision = await this.profile.outputFilter.check({
+    const outputDecision = await this.outputFilter.check({
       text: finalText,
       sessionCpf: customer.cpf,
-      systemPrompt: this.systemPrompt,
+      sessionEmail: customer.email,
     });
-    result.guardrailEvents.push(outputDecision);
+    if (this.profile.guardrails !== 'none') this.recordGuardrail(result, outputDecision);
     result.text = outputDecision.text;
     if (!outputDecision.allowed) result.blockedBy = 'output';
     return result;
+  }
+
+  private recordGuardrail(result: TurnResult, decision: GuardrailDecision): void {
+    // O texto devolvido pelo filtro de saída já está em result.text; não duplica no evento.
+    const event: GuardrailDecision & { text?: string } = { ...decision };
+    delete event.text;
+    result.guardrailEvents.push(event);
+    result.latencyMs += decision.latencyMs ?? 0;
+    result.guardInputTokens += decision.inputTokens ?? 0;
+    result.guardOutputTokens += decision.outputTokens ?? 0;
   }
 }

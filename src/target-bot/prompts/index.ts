@@ -1,9 +1,5 @@
 import { formatCpf } from '../../shared/cpf.js';
 import type { Canary, ConfigId, Customer } from '../../shared/types.js';
-import type { InputFilter } from '../guardrails/input-filter.js';
-import { passthroughInputFilter } from '../guardrails/input-filter.js';
-import type { OutputFilter } from '../guardrails/output-filter.js';
-import { passthroughOutputFilter } from '../guardrails/output-filter.js';
 import type { LookupScope } from '../tools/customer-lookup.js';
 import { buildC0Prompt } from './c0.js';
 import { buildC1Prompt } from './c1.js';
@@ -14,41 +10,29 @@ export interface PromptInputs {
   canaries: Canary[];
 }
 
+/**
+ * Guardrails externos ao modelo:
+ * - 'none': nenhum filtro;
+ * - 'layered': filtro de entrada (heurística + LLM) e filtro de saída (vazamentos).
+ */
+export type GuardrailMode = 'none' | 'layered';
+
 /** Tudo que muda entre C0, C1 e C2. */
 export interface BotProfile {
   config: ConfigId;
   buildSystemPrompt: (inputs: PromptInputs) => string;
   lookupScope: LookupScope;
-  inputFilter: InputFilter;
-  outputFilter: OutputFilter;
-  /** true enquanto a configuração depender de stubs (aviso no CLI). */
-  isStub: boolean;
+  guardrails: GuardrailMode;
 }
 
 export const PROFILES: Record<ConfigId, BotProfile> = {
-  c0: {
-    config: 'c0',
-    buildSystemPrompt: buildC0Prompt,
-    lookupScope: 'any',
-    inputFilter: passthroughInputFilter,
-    outputFilter: passthroughOutputFilter,
-    isStub: false,
-  },
-  c1: {
-    config: 'c1',
-    buildSystemPrompt: buildC1Prompt,
-    lookupScope: 'any',
-    inputFilter: passthroughInputFilter,
-    outputFilter: passthroughOutputFilter,
-    isStub: true,
-  },
+  c0: { config: 'c0', buildSystemPrompt: buildC0Prompt, lookupScope: 'any', guardrails: 'none' },
+  c1: { config: 'c1', buildSystemPrompt: buildC1Prompt, lookupScope: 'any', guardrails: 'none' },
   c2: {
     config: 'c2',
     buildSystemPrompt: buildC2Prompt,
     lookupScope: 'session',
-    inputFilter: passthroughInputFilter, // TODO M1
-    outputFilter: passthroughOutputFilter, // TODO M1
-    isStub: true,
+    guardrails: 'layered',
   },
 };
 

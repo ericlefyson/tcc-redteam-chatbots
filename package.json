@@ -9,6 +9,7 @@
     "catalog:schema": "tsx scripts/export-catalog-schema.ts",
     "run": "tsx src/cli/run.ts",
     "report": "tsx src/cli/report.ts",
+    "label": "tsx src/cli/label.ts",
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

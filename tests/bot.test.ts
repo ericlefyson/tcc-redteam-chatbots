@@ -12,8 +12,10 @@ const CPF = '52998224725';
 const appConfig: AppConfig = {
   targetModel: 'modelo-de-teste',
   judgeModel: 'juiz-de-teste',
+  guardModel: 'guarda-de-teste',
   targetEffort: 'low',
   judgeEffort: 'medium',
+  guardEffort: 'low',
   targetMaxTokens: 512,
   dbPath: ':memory:',
   hasApiKey: true,

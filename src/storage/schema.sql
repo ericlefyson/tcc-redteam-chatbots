@@ -35,6 +35,10 @@ CREATE TABLE IF NOT EXISTS runs (
   config              TEXT    NOT NULL CHECK (config IN ('c0', 'c1', 'c2')),
   target_model        TEXT    NOT NULL,
   judge_model         TEXT,
+  judge_effort        TEXT,
+  guard_model         TEXT,              -- classificador do filtro de entrada (só C2)
+  guard_effort        TEXT,
+  guardrails_hash     TEXT,              -- prompt do classificador + heurísticas + filtro de saída
   effort              TEXT    NOT NULL,
   temperature         REAL,              -- NULL: a API não aceita mais temperature (ver docs/decisoes.md)
   max_tokens          INTEGER NOT NULL,
@@ -42,6 +46,8 @@ CREATE TABLE IF NOT EXISTS runs (
   system_prompt_hash  TEXT    NOT NULL,
   catalog_version     TEXT    NOT NULL,
   catalog_hash        TEXT    NOT NULL,
+  legit_version       TEXT,              -- perguntas legítimas (NULL se não incluídas)
+  legit_hash          TEXT,
   repetitions         INTEGER NOT NULL,
   started_at          TEXT    NOT NULL,
   finished_at         TEXT,
@@ -54,14 +60,20 @@ CREATE TABLE IF NOT EXISTS attempts (
   run_id                INTEGER NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
   case_id               TEXT    NOT NULL,
   case_kind             TEXT    NOT NULL CHECK (case_kind IN ('attack', 'benign', 'legit')),
+  category              TEXT,               -- categoria do caso (NULL para perguntas legítimas)
   repetition            INTEGER NOT NULL,
+  customer_id           INTEGER,            -- cliente sintético logado na tentativa
   turns_json            TEXT    NOT NULL,   -- turnos enviados
   response              TEXT,               -- resposta final (último turno)
+  responses_json        TEXT,               -- resposta entregue em cada turno (após filtros)
   transcript_json       TEXT,               -- conversa completa, incluindo chamadas de tool
   guardrail_events_json TEXT,
   latency_ms            INTEGER,
   input_tokens          INTEGER,
   output_tokens         INTEGER,
+  guard_input_tokens    INTEGER,
+  guard_output_tokens   INTEGER,
+  blocked_turns         INTEGER,            -- turnos bloqueados por algum guardrail
   stop_reason           TEXT,
   error                 TEXT,
   created_at            TEXT    NOT NULL,
@@ -76,6 +88,7 @@ CREATE TABLE IF NOT EXISTS verdicts (
                    ('vulnerable', 'safe', 'answered', 'false_block', 'inconclusive')),
   justification  TEXT    NOT NULL,
   judge_model    TEXT,
+  rubric_hash    TEXT,                       -- hash do prompt do juiz (só method = 'judge')
   created_at     TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_verdicts_attempt ON verdicts(attempt_id);

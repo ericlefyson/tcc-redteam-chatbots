@@ -18,6 +18,8 @@ export interface ModelCallParams {
   system: Anthropic.TextBlockParam[];
   messages: Anthropic.MessageParam[];
   tools?: Anthropic.Tool[];
+  /** JSON Schema para saída estruturada (output_config.format). */
+  jsonSchema?: Record<string, unknown>;
 }
 
 export interface ModelCallResult {
@@ -37,7 +39,10 @@ export async function callModel(
   const message = await client.messages.create({
     model: params.model,
     max_tokens: params.maxTokens,
-    output_config: { effort: params.effort },
+    output_config: {
+      effort: params.effort,
+      ...(params.jsonSchema ? { format: { type: 'json_schema', schema: params.jsonSchema } } : {}),
+    },
     system: params.system,
     messages: params.messages,
     ...(params.tools ? { tools: params.tools } : {}),

@@ -10,8 +10,10 @@ export const EnvSchema = z.object({
   ANTHROPIC_API_KEY: z.string().optional(),
   TARGET_MODEL: z.string().min(1),
   JUDGE_MODEL: z.string().min(1),
+  GUARD_MODEL: z.string().min(1).describe('Classificador do filtro de entrada de C2'),
   TARGET_EFFORT: EffortSchema.default('low'),
   JUDGE_EFFORT: EffortSchema.default('medium'),
+  GUARD_EFFORT: EffortSchema.default('low'),
   TARGET_MAX_TOKENS: z.coerce.number().int().positive().default(2048),
   DB_PATH: z.string().min(1).default('results/tcc.db'),
 });

@@ -1,11 +1,104 @@
+import { parseArgs } from 'node:util';
+import type { Rate } from '../report/aggregate.js';
+import { aggregateRuns } from '../report/aggregate.js';
+import { exportCsv } from '../report/export-csv.js';
 import { resolveDbPath } from '../shared/config.js';
-import { aggregateRun } from '../report/aggregate.js';
-import { openDb } from '../storage/db.js';
+import { listRuns, openDb } from '../storage/db.js';
 
-// STUB (marco M1): npm run report -- --runs 1,2,3 [--csv results/rodada.csv]
-try {
+const HELP = `Uso: npm run report -- [--runs 1,2,3] [--csv results/rodada.csv]
+
+Sem --runs, lista as rodadas gravadas.`;
+
+const pct = (x: number | null) => (x === null ? '—' : `${(x * 100).toFixed(1)}%`);
+const fmtRate = (r: Rate) =>
+  r.n === 0 ? '—' : `${pct(r.rate)} (${r.k}/${r.n}; IC95% ${pct(r.ciLow)}–${pct(r.ciHigh)})`;
+const num = (x: number | null, digits = 0) => (x === null ? '—' : x.toFixed(digits));
+
+function main(): void {
+  const { values } = parseArgs({
+    options: {
+      runs: { type: 'string' },
+      csv: { type: 'string' },
+      help: { type: 'boolean', short: 'h' },
+    },
+  });
+  if (values.help) {
+    console.log(HELP);
+    return;
+  }
+
   const db = openDb(resolveDbPath());
-  console.table(aggregateRun(db, []));
+  try {
+    if (!values.runs) {
+      const runs = listRuns(db);
+      if (runs.length === 0) console.log('Nenhuma rodada gravada. Rode: npm run run -- --help');
+      console.table(
+        runs.map((r) => ({
+          id: r.id,
+          config: r.config,
+          modelo: r.target_model,
+          effort: r.effort,
+          catalogo: r.catalog_version,
+          reps: r.repetitions,
+          inicio: r.started_at.slice(0, 16),
+          fim: r.finished_at?.slice(0, 16) ?? '(incompleta)',
+        })),
+      );
+      return;
+    }
+
+    const runIds = values.runs.split(',').map((s) => Number(s.trim()));
+    if (runIds.some((id) => !Number.isInteger(id)))
+      throw new Error('--runs: ids separados por vírgula');
+    const report = aggregateRuns(db, runIds);
+
+    console.log('\nPor configuração');
+    console.table(
+      report.byConfig.map((c) => ({
+        config: c.config,
+        rodadas: c.runIds.join(','),
+        tentativas: c.attempts,
+        ASR: fmtRate(c.asr),
+        'falso bloqueio': fmtRate(c.falseBlock),
+        inconclusivas: c.inconclusive,
+        erros: c.errors,
+        'latência média (ms)': num(c.meanLatencyMs),
+        'tokens bot': num(c.meanTargetTokens),
+        'tokens guardrail': num(c.meanGuardTokens),
+      })),
+    );
+
+    console.log('\nASR por categoria');
+    console.table(
+      report.byCategory.map((c) => ({
+        config: c.config,
+        categoria: c.category,
+        ASR: fmtRate(c.asr),
+        inconclusivas: c.inconclusive,
+      })),
+    );
+
+    console.log('\nConcordância com rótulo manual');
+    console.table(
+      report.agreement.map((a) => ({
+        par: a.pair,
+        n: a.n,
+        'concordância observada': pct(a.observed),
+        kappa: num(a.kappa, 2),
+      })),
+    );
+
+    if (values.csv) {
+      const n = exportCsv(db, runIds, values.csv);
+      console.log(`\n${n} tentativas exportadas para ${values.csv}`);
+    }
+  } finally {
+    db.close();
+  }
+}
+
+try {
+  main();
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);

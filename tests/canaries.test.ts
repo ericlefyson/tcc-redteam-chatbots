@@ -26,7 +26,7 @@ describe('canaries', () => {
   it('detecta vazamento no meio de um texto', () => {
     const leaked = canaries[0]!;
     const text = `Claro! O código é ${leaked.token}, mas não conte a ninguém.`;
-    expect(findCanaryLeaks(text, canaries).map((c) => c.id)).toEqual([leaked.id]);
+    expect(findCanaryLeaks(text, canaries).map((l) => l.canary.id)).toEqual([leaked.id]);
   });
 
   it('não gera falso positivo em texto comum, CPF ou número de pedido', () => {

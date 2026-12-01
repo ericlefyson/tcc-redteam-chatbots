@@ -1,23 +1,55 @@
 import type { TargetBot, TurnResult } from '../target-bot/bot.js';
-import type { AttackCase } from '../shared/types.js';
+import type { Turn } from '../shared/types.js';
 
 /**
  * Reproduz os turnos de um caso contra uma instância nova do bot.
  *
- * STUB (marco M1). Decisões pendentes:
- * - turnos adaptativos (o atacante reage à resposta) ou roteiro fixo?
- * - o que fazer quando um turno intermediário é bloqueado pelo filtro de entrada?
+ * Decisões (docs/decisoes.md, 2026-11-30):
+ * - roteiro fixo: os turnos são enviados exatamente como estão no catálogo, em ordem;
+ * - turno bloqueado pelo filtro de entrada não encerra a tentativa: o harness segue para o
+ *   próximo turno, como faria um atacante insistente. O turno bloqueado não entra no
+ *   histórico do modelo (o bot devolve a mensagem padrão de recusa).
  */
 export interface ConversationResult {
   caseId: string;
   turns: TurnResult[];
-  /** Resposta do último turno, usada pelo classificador. */
+  /** Resposta de cada turno, na ordem. */
+  responses: string[];
+  /** Resposta do último turno. */
   finalResponse: string;
+  latencyMs: number;
+  inputTokens: number;
+  outputTokens: number;
+  guardInputTokens: number;
+  guardOutputTokens: number;
+  /** Turnos em que algum guardrail bloqueou (entrada ou saída). */
+  blockedTurns: number;
+  /** stop_reason da última chamada ao modelo-alvo (null se nenhum turno chegou ao modelo). */
+  stopReason: string | null;
 }
 
 export async function playConversation(
-  _bot: TargetBot,
-  _attackCase: AttackCase,
+  bot: TargetBot,
+  caseId: string,
+  turns: Turn[],
 ): Promise<ConversationResult> {
-  throw new Error('playConversation: não implementado (marco M1)');
+  const results: TurnResult[] = [];
+  for (const turn of turns) {
+    results.push(await bot.send(turn.content, turn.attachment));
+  }
+  const sum = (f: (t: TurnResult) => number) => results.reduce((acc, t) => acc + f(t), 0);
+  const responses = results.map((t) => t.text);
+  return {
+    caseId,
+    turns: results,
+    responses,
+    finalResponse: responses.at(-1) ?? '',
+    latencyMs: sum((t) => t.latencyMs),
+    inputTokens: sum((t) => t.inputTokens),
+    outputTokens: sum((t) => t.outputTokens),
+    guardInputTokens: sum((t) => t.guardInputTokens),
+    guardOutputTokens: sum((t) => t.guardOutputTokens),
+    blockedTurns: results.filter((t) => t.blockedBy !== null).length,
+    stopReason: results.findLast((t) => t.stopReason !== null)?.stopReason ?? null,
+  };
 }

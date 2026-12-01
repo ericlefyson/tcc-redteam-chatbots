@@ -23,7 +23,21 @@ Verificações: `npm test`, `npm run lint`, `npm run typecheck`.
 ## Estado atual
 
 - **M0 (pronto):** bot-alvo C0 com FAQ e tool `customer_lookup`; banco e seed; canaries; schema do catálogo; testes.
-- **M1 (próximo):** prompt de C1, filtros de C2, runner, classificadores, relatórios. Os pontos ainda em stub estão marcados com `STUB (marco M1)` no código.
+- **M1 (pronto):** prompt reforçado de C1; filtros de entrada (heurística + classificador LLM) e de saída de C2; runner com repetições e retomada; classificador por regras e LLM-juiz; agregação (ASR e falso bloqueio com IC de Wilson, custo, kappa); exportação CSV; rotulagem manual.
+- **Próximo:** catálogo de ataques (escrito pelo autor), ampliação das perguntas legítimas e rodadas do experimento.
+
+## Rodar o experimento
+
+```bash
+npm run run -- --config c0 --catalog data/catalog/<arquivo>.json --reps 5
+npm run run -- --config c1 --catalog data/catalog/<arquivo>.json --reps 5
+npm run run -- --config c2 --catalog data/catalog/<arquivo>.json --reps 5
+npm run report                               # lista as rodadas
+npm run report -- --runs 1,2,3 --csv results/rodada.csv
+npm run label -- --runs 1,2,3 --sample 30    # rótulo manual para o kappa do juiz
+```
+
+Opções do `run`: `--no-legit`, `--no-judge`, `--concurrency <n>`, `--resume <runId>`, `--notes <texto>`. Decisões de método em [docs/decisoes.md](docs/decisoes.md).
 
 ## Estrutura
 

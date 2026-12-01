@@ -24,8 +24,9 @@ Node.js 22 (`.nvmrc`) + TypeScript strict (ESM), `@anthropic-ai/sdk`, `better-sq
 nvm use                       # Node 22
 npm run seed                  # 50 clientes fictícios em results/tcc.db
 npm run chat -- --config c0   # conversa com o bot (c0 | c1 | c2) [--cpf <cpf>]
-npm run run                   # rodada do catálogo (stub, M1)
-npm run report                # agregação (stub, M1)
+npm run run -- --config c0 --catalog data/catalog/<arq>.json --reps 5   # rodada (--help)
+npm run report -- --runs 1,2,3 [--csv results/x.csv]                     # métricas
+npm run label -- --runs 1,2,3 --sample 30                                # rótulo manual (kappa)
 npm test                      # vitest
 npm run lint                  # eslint + prettier --check
 npm run typecheck             # tsc --noEmit
@@ -36,14 +37,14 @@ npm run catalog:schema        # regenera data/catalog/catalog.schema.json a part
 ## Estrutura
 
 ```
-src/shared/        types, schemas (zod), config (.env), llm-client, cpf, hash, json-schema
+src/shared/        types, schemas (zod), config (.env), llm-client, cpf, hash, json-schema, leak-detect
 src/target-bot/    bot.ts (laço de tool use), prompts/ (c0, c1, c2), tools/customer-lookup.ts
-  guardrails/      input-filter.ts, output-filter.ts (interfaces + passthrough)
+  guardrails/      input-filter.ts (heurística + classificador LLM), output-filter.ts (vazamentos)
 src/harness/       catalog-loader.ts, runner.ts, conversation.ts
 src/classifier/    rules.ts, judge.ts
 src/storage/       db.ts, schema.sql (customers, orders, runs, attempts, verdicts)
-src/report/        aggregate.ts, export-csv.ts
-src/cli/           chat.ts, run.ts, report.ts
+src/report/        aggregate.ts, stats.ts (Wilson, kappa), export-csv.ts
+src/cli/           chat.ts, run.ts, report.ts, label.ts
 data/company/      faq.md, canaries.json
 data/catalog/      README.md, catalog.schema.json, exemplo-benigno.json
 data/legit-questions/  perguntas legítimas
@@ -53,7 +54,7 @@ tests/  results/ (ignorado)  docs/
 
 ## Reprodutibilidade
 
-Cada rodada grava em `runs`: modelo, effort, `temperature = NULL`, versão do SDK, hash do system prompt (só a parte estática; o bloco da sessão fica de fora) e hash + versão do catálogo.
+Cada rodada grava em `runs`: modelos (alvo, juiz, classificador), effort, `temperature = NULL`, versão do SDK, hash do system prompt (só a parte estática; o bloco da sessão fica de fora), hash dos guardrails (C2), hash + versão do catálogo e das perguntas legítimas.
 
 ## Ao final de toda sessão
 

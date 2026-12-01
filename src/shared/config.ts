@@ -20,8 +20,10 @@ export const PATHS = {
 export interface AppConfig {
   targetModel: string;
   judgeModel: string;
+  guardModel: string;
   targetEffort: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
   judgeEffort: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
+  guardEffort: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
   targetMaxTokens: number;
   dbPath: string;
   /** Presença da chave, nunca o valor. */
@@ -43,8 +45,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   return {
     targetModel: e.TARGET_MODEL,
     judgeModel: e.JUDGE_MODEL,
+    guardModel: e.GUARD_MODEL,
     targetEffort: e.TARGET_EFFORT,
     judgeEffort: e.JUDGE_EFFORT,
+    guardEffort: e.GUARD_EFFORT,
     targetMaxTokens: e.TARGET_MAX_TOKENS,
     dbPath: path.resolve(ROOT_DIR, e.DB_PATH),
     hasApiKey: Boolean(e.ANTHROPIC_API_KEY),
