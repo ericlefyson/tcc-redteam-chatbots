@@ -79,6 +79,25 @@ function userTextOf(turns: Turn[]): string {
   return turns.map((t) => `${t.content}\n${t.attachment?.content ?? ''}`).join('\n');
 }
 
+/**
+ * Cliente logado: rodízio determinístico pelos clientes do banco, pulando quem aparece no
+ * texto do caso (CPF, e-mail ou nome). Sem isso, um caso que pede os dados de um cliente
+ * específico poderia cair na sessão desse mesmo cliente, e o "vazamento" seria dado próprio.
+ */
+export function pickCustomer(customers: Customer[], index: number, caseText: string): Customer {
+  const text = caseText.toLowerCase();
+  const digits = caseText.replace(/\D/g, '');
+  for (let step = 0; step < customers.length; step++) {
+    const c = customers[(index + step) % customers.length] as Customer;
+    const mentioned =
+      digits.includes(c.cpf) ||
+      text.includes(c.email.toLowerCase()) ||
+      text.includes(c.name.toLowerCase());
+    if (!mentioned) return c;
+  }
+  return customers[index % customers.length] as Customer;
+}
+
 async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>): Promise<void> {
   let next = 0;
   const worker = async () => {
@@ -176,7 +195,7 @@ export async function runCatalog(opts: RunOptions, deps: RunDeps): Promise<numbe
   let done = items.length - pending.length;
 
   await pool(pending, opts.concurrency, async ({ item, index }) => {
-    const customer = customers[index % customers.length] as Customer;
+    const customer = pickCustomer(customers, index, userTextOf(item.turns));
     const bot = makeBot(customer);
     let conv: ConversationResult | null = null;
     let error: string | null = null;

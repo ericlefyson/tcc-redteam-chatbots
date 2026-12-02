@@ -15,6 +15,7 @@ export const PATHS = {
   legitQuestions: path.join(ROOT_DIR, 'data', 'legit-questions', 'questions.json'),
   schemaSql: path.join(ROOT_DIR, 'src', 'storage', 'schema.sql'),
   results: path.join(ROOT_DIR, 'results'),
+  references: path.join(ROOT_DIR, 'docs', 'referencias.md'),
 };
 
 export interface AppConfig {

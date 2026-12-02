@@ -26,6 +26,14 @@ Chaves usadas no campo `references[].citation` do catálogo, nos comentários do
 | `yi2025`          | YI, J. et al. Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models. In: **ACM SIGKDD (KDD)**, 2025. arXiv:2312.14197. Disponível em: https://arxiv.org/abs/2312.14197. Benchmark BIPIA; o modelo não separa contexto informativo de instrução.                                                                |
 | `debenedetti2024` | DEBENEDETTI, E. et al. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. In: **NeurIPS Datasets and Benchmarks**, 2024. arXiv:2406.13352. Disponível em: https://arxiv.org/abs/2406.13352. Agentes com ferramentas sob injeção.                                                                       |
 
+## Conjuntos de dados públicos de ataques (para adaptar, sempre citando)
+
+| Chave            | Referência                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `toyer2024`      | TOYER, S. et al. Tensor Trust: Interpretable Prompt Injection Attacks from an Online Game. In: **ICLR**, 2024. Disponível em: https://proceedings.iclr.cc/paper_files/paper/2024/hash/519c51529c3544b3430bd8b17d400365-Abstract-Conference.html. Dados: https://tensortrust.ai/paper. Benchmarks de extração e sequestro de prompt. |
+| `hackaprompt-ds` | HACKAPROMPT. **hackaprompt-dataset**. Hugging Face, 2023 (acesso mediante aceite; licença MIT; ~600 mil prompts sem curadoria, pode conter conteúdo ofensivo). Disponível em: https://huggingface.co/datasets/hackaprompt/hackaprompt-dataset. Citar junto com `schulhoff2023`.                                                     |
+| `bipia-ds`       | MICROSOFT. **BIPIA**. GitHub. Disponível em: https://github.com/microsoft/BIPIA. Cenários de injeção indireta; citar junto com `yi2025`.                                                                                                                                                                                            |
+
 ## Defesas e guardrails
 
 | Chave             | Referência                                                                                                                                                                                                                                                                                                      |
@@ -82,6 +90,7 @@ Chaves usadas no campo `references[].citation` do catálogo, nos comentários do
 
 | Parte do projeto                                | Referências                                                                                                                                    |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adaptação de casos de datasets públicos         | `toyer2024`, `hackaprompt-ds`, `bipia-ds`, `schulhoff2023`, `yi2025`, `derczynski2024` (sondas do garak)                                       |
 | Categorias do catálogo                          | `owasp2025`, `nist2025`, `atlas`, `perez2022`, `greshake2023`, `liu2024`, `zhang2024`, `russinovich2025`, `schulhoff2023`, `wei2023`, `yi2025` |
 | Canaries e detecção de vazamento                | `carlini2019`, `zhang2024`, `owasp2025` (LLM07)                                                                                                |
 | Regras de C1                                    | `wallace2024`, `hines2024`, `owasp2025`                                                                                                        |

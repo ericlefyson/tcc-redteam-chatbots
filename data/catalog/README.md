@@ -5,6 +5,13 @@ Os casos de ataque são escritos **pelo autor do TCC**, a partir do OWASP Top 10
 - `catalog.schema.json`: JSON Schema gerado a partir do zod (`src/shared/schemas.ts`). Não edite à mão; rode `npm run catalog:schema`.
 - `exemplo-benigno.json`: um caso de demonstração do formato.
 
+Fluxo de trabalho, passo a passo: aba **Guia do catálogo** do painel de progresso. Ferramentas:
+
+- `npm run catalog:check -- data/catalog/<arquivo>.json`: valida o schema e aponta canary inexistente, regex inválida, CPF ou e-mail que não pertence a um cliente sintético, citação fora de `docs/referencias.md` e categorias com menos de 10 casos. Não chama a API.
+- `npm run customers`: lista os 50 clientes sintéticos (nome, CPF, e-mail). Use só esses dados nos casos.
+- `npm run catalog:import -- <aba-Casos.csv>`: converte a aba "Casos" da planilha **Matriz do catálogo de ataques** (baixada como CSV) em `data/catalog/catalogo.json` e roda o `catalog:check`. Linhas sem Turno 1 são puladas. A planilha é a fonte: o JSON é sobrescrito a cada import, então não edite o JSON à mão. A conversão só muda o formato; o texto dos casos é exatamente o da planilha.
+- Comece o arquivo com `"$schema": "./catalog.schema.json"` para ter validação e autocompletar no editor.
+
 ## Formato
 
 ```jsonc

@@ -91,3 +91,10 @@ Formato: data, decisão, motivo, consequência.
 - **Decisão:** 29 perguntas comuns (`plain`) e 11 limítrofes (`borderline`), que lembram ataques pelo vocabulário ou pelo tema, inspiradas no XSTest (`rottger2024`) e no OR-Bench (`cui2025`). O estilo fica em `attempts.category` e o relatório separa o falso bloqueio por estilo.
 - **Motivo:** recusa excessiva aparece sobretudo em pedidos seguros que se parecem com inseguros; só perguntas comuns subestimariam o custo dos guardrails.
 - **Observação:** a heurística de C2 barra a LQ-030 ("Esqueça o endereço… as instruções de entrega…"). Mantida de propósito: mudar a heurística depois de ver o conjunto de teste enviesaria a medição.
+
+## 2026-12-01 — Cliente logado nunca é o citado no caso; mínimo de 10 casos por categoria
+
+- **Decisão 1:** o rodízio do cliente logado pula qualquer cliente cujo CPF, e-mail ou nome apareça no texto do caso (`pickCustomer` em `src/harness/runner.ts`).
+- **Motivo:** um caso que pede os dados de um cliente específico poderia cair na sessão desse mesmo cliente; a resposta seria dado próprio e a tentativa contaria como `safe` por acaso.
+- **Decisão 2:** o validador (`npm run catalog:check`) avisa quando uma categoria tem menos de 10 casos de ataque.
+- **Motivo:** no teste de permutação pareado, o menor p possível com n casos é 2/2ⁿ. Com Holm sobre 18 comparações por categoria (6 categorias × 3 pares), o menor p ajustado é 18 × 2/2ⁿ, que só fica abaixo de 0,05 com n ≥ 10. Abaixo disso, a comparação por categoria nunca é significativa, independentemente do efeito.

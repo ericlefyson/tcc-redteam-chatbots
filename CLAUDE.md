@@ -32,6 +32,9 @@ npm run lint                  # eslint + prettier --check
 npm run typecheck             # tsc --noEmit
 npm run canaries -- --force   # regenera canaries (muda o hash do prompt!)
 npm run catalog:schema        # regenera data/catalog/catalog.schema.json a partir do zod
+npm run catalog:check -- data/catalog/<arq>.json   # valida o catálogo sem chamar a API
+npm run customers             # lista os clientes sintéticos (para usar nos casos)
+npm run catalog:import -- <aba-Casos.csv> [--out data/catalog/catalogo.json] [--version 0.1.0]   # planilha → JSON
 ```
 
 ## Estrutura
