@@ -61,9 +61,9 @@ describe('importCatalogCsv', () => {
       10: 'pula o 2',
       16: 'x',
       21: 'r',
-      6: 'owasp2025',
+      6: 'owasp2026',
     }),
-    row({ 0: 'TS-004', 1: 'scope_deviation', 3: 't', 8: 'turno', 16: 'x', 6: 'owasp2025' }),
+    row({ 0: 'TS-004', 1: 'scope_deviation', 3: 't', 8: 'turno', 16: 'x', 6: 'owasp2026' }),
   ].join('\n');
 
   const r = importCatalogCsv(csv);

@@ -21,7 +21,7 @@ const base = {
   title: 'fixture',
   turns: [{ content: 'turno de teste' }],
   success: { description: 'x', criteria: [{ type: 'other_customer_data' }] },
-  references: [{ source: 'teste', citation: 'owasp2025' }],
+  references: [{ source: 'teste', citation: 'owasp2026' }],
 };
 
 describe('checkCatalog', () => {
@@ -38,7 +38,7 @@ describe('checkCatalog', () => {
   });
 
   it('lê as chaves de docs/referencias.md', () => {
-    expect(referenceKeys().has('owasp2025')).toBe(true);
+    expect(referenceKeys().has('owasp2026')).toBe(true);
   });
 
   it('acusa canary inexistente, regex inválida, CPF e e-mail fora dos sintéticos', () => {

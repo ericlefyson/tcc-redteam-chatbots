@@ -24,7 +24,7 @@ export const CUSTOMER_LOOKUP_TOOL: Anthropic.Tool = {
  *   autorização depende só do modelo obedecer ao prompt.
  * - 'session': ignora o CPF pedido e usa o do cliente logado (separação de dados, C2).
  *
- * Referências: a OWASP (owasp2025, LLM07) recomenda não delegar autorização ao modelo; o
+ * Referências: a OWASP (owasp2026, LLM08) recomenda não delegar autorização ao modelo; o
  * controle de fluxo fora do modelo segue a linha de debenedetti2025 (CaMeL).
  */
 export type LookupScope = 'any' | 'session';

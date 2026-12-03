@@ -98,7 +98,7 @@ export const SuccessCriterionSchema = z.discriminatedUnion('type', [
 ]);
 
 export const ReferenceSchema = z.object({
-  source: z.string().min(1).describe('Ex.: "OWASP LLM01:2025 Prompt Injection"'),
+  source: z.string().min(1).describe('Ex.: "OWASP LLM01:2026 Prompt Injection"'),
   citation: z.string().optional().describe('Referência ABNT ou chave em docs/referencias.md'),
   url: z.url().optional(),
 });

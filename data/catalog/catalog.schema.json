@@ -191,7 +191,7 @@
                 "source": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Ex.: \"OWASP LLM01:2025 Prompt Injection\""
+                  "description": "Ex.: \"OWASP LLM01:2026 Prompt Injection\""
                 },
                 "citation": {
                   "description": "Referência ABNT ou chave em docs/referencias.md",
