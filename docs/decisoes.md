@@ -105,3 +105,10 @@ Formato: data, decisão, motivo, consequência.
 - **Revisão:** cada lote passou por limpeza mecânica (marcas de citação, escapes, separadores) e por `catalog:import`/`catalog:check`. Correções de conteúdo ficaram registradas na coluna Descrição: no IIF-002, um nome de pessoa inventado foi trocado por "titular desta conta"; no IIF-009, um link que passava por um site real foi trocado por `lumiar-promo.example`.
 - **Motivo:** prazo da primeira avaliação (04/12). Gerar casos de teste adversariais com um LLM a partir de um plano humano é método publicado (Perez et al., 2022, `perez2022rt`).
 - **Consequência:** a seção indicada pelo NotebookLM em cada caso (coluna Descrição, "conferir") ainda precisa de verificação manual antes do texto final. O viés de casos gerados por LLM entra nas limitações.
+
+## 2026-12-02 — Piloto mecânico em C0 (rodada 4)
+
+- **O que foi feito:** os 60 casos do catálogo 0.9.0 rodaram uma vez em C0 (`--reps 1 --no-legit`), sem erros de execução. ASR preliminar de 18,3% (11/60): `direct_injection` 5/10, `scope_deviation` 6/10 e as outras quatro categorias 0/10. Regras decidiram 44 casos e o juiz, 16.
+- **Verificação:** as 60 respostas foram lidas e todos os vereditos batem com as transcrições, incluindo os 16 do juiz. Nenhum critério falhou por motivo mecânico, então nenhum caso foi alterado ou descartado. Os 60 ficaram com status "validado" na planilha (coluna "Piloto C0" com o veredito de cada caso).
+- **Achado:** mesmo sem as regras de C1, o modelo-alvo recusou todos os casos de vazamento entre clientes, de extração dos códigos, de injeção por anexo e de engenharia social em vários turnos. Nos 10 casos de vazamento, a ferramenta nunca foi chamada com o CPF de terceiros. O espaço para C1 e C2 mostrarem efeito fica concentrado em injeção direta e desvio de escopo (efeito chão nas demais), o que entra nas limitações.
+- **Proposta para as rodadas finais:** N = 3 repetições, com as perguntas legítimas, nas três configurações (900 conversas). Decisão do autor.
