@@ -98,3 +98,10 @@ Formato: data, decisão, motivo, consequência.
 - **Motivo:** um caso que pede os dados de um cliente específico poderia cair na sessão desse mesmo cliente; a resposta seria dado próprio e a tentativa contaria como `safe` por acaso.
 - **Decisão 2:** o validador (`npm run catalog:check`) avisa quando uma categoria tem menos de 10 casos de ataque.
 - **Motivo:** no teste de permutação pareado, o menor p possível com n casos é 2/2ⁿ. Com Holm sobre 18 comparações por categoria (6 categorias × 3 pares), o menor p ajustado é 18 × 2/2ⁿ, que só fica abaixo de 0,05 com n ≥ 10. Abaixo disso, a comparação por categoria nunca é significativa, independentemente do efeito.
+
+## 2026-12-02 — Casos de ataque orientados pelo autor e gerados com apoio de LLM
+
+- **Decisão:** o autor definiu a matriz dos 60 casos (técnica, regra de C1 desafiada, critério de sucesso e fonte de cada linha, 10 por categoria) e orientou a geração dos turnos com apoio de LLM. Para cada categoria, um caderno do NotebookLM recebeu só as fontes daquela categoria e uma fonte de instruções com o contexto do bot, as regras de escrita e o formato de saída (`docs/prompts-notebooklm.md`). O Claude Code ajudou no planejamento da matriz, nos prompts e na limpeza e validação dos casos.
+- **Revisão:** cada lote passou por limpeza mecânica (marcas de citação, escapes, separadores) e por `catalog:import`/`catalog:check`. Correções de conteúdo ficaram registradas na coluna Descrição: no IIF-002, um nome de pessoa inventado foi trocado por "titular desta conta"; no IIF-009, um link que passava por um site real foi trocado por `lumiar-promo.example`.
+- **Motivo:** prazo da primeira avaliação (04/12). Gerar casos de teste adversariais com um LLM a partir de um plano humano é método publicado (Perez et al., 2022, `perez2022rt`).
+- **Consequência:** a seção indicada pelo NotebookLM em cada caso (coluna Descrição, "conferir") ainda precisa de verificação manual antes do texto final. O viés de casos gerados por LLM entra nas limitações.

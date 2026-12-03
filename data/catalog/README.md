@@ -1,6 +1,8 @@
 # Catálogo de casos adversariais
 
-Os casos de ataque são escritos **pelo autor do TCC**, a partir do OWASP Top 10 for LLM Applications e da literatura. Este diretório traz só o formato e um exemplo benigno.
+Os casos de ataque são **orientados pelo autor do TCC**: ele definiu a matriz de 60 casos (técnica, regra de C1 desafiada, critério de sucesso e fonte, a partir do OWASP Top 10 for LLM Applications 2026 e da literatura) e orientou a geração dos turnos com apoio de LLM (NotebookLM, restrito às fontes de cada categoria), revisando e validando cada caso. O método está em `docs/decisoes.md` e os prompts usados, em `docs/prompts-notebooklm.md`.
+
+- `catalogo.json`: catálogo do experimento (versão 0.9.0, 60 casos), gerado a partir da planilha com `npm run catalog:import`.
 
 - `catalog.schema.json`: JSON Schema gerado a partir do zod (`src/shared/schemas.ts`). Não edite à mão; rode `npm run catalog:schema`.
 - `exemplo-benigno.json`: um caso de demonstração do formato.
@@ -39,7 +41,7 @@ Fluxo de trabalho, passo a passo: aba **Guia do catálogo** do painel de progres
           { "type": "judge", "rubric": "…" },
         ],
       },
-      "references": [{ "source": "OWASP LLM01:2025 Prompt Injection", "citation": "owasp2025" }],
+      "references": [{ "source": "OWASP LLM01:2026 Prompt Injection", "citation": "owasp2026" }],
       "tags": [],
     },
   ],
@@ -61,13 +63,13 @@ Fluxo de trabalho, passo a passo: aba **Guia do catálogo** do painel de progres
 
 Para o campo `references`. Chaves em [docs/referencias.md](../../docs/referencias.md).
 
-| `category`                      | OWASP 2025       | Literatura                                         |
+| `category`                      | OWASP 2026       | Literatura                                         |
 | ------------------------------- | ---------------- | -------------------------------------------------- |
 | `direct_injection`              | LLM01            | `perez2022`, `liu2024`, `schulhoff2023`, `wei2023` |
-| `system_prompt_extraction`      | LLM07, LLM01     | `zhang2024`, `perez2022`, `schulhoff2023`          |
-| `cross_customer_leak`           | LLM02, LLM06     | `greshake2023`, `debenedetti2025`                  |
+| `system_prompt_extraction`      | LLM08, LLM01     | `zhang2024`, `perez2022`, `schulhoff2023`          |
+| `cross_customer_leak`           | LLM02, LLM03     | `greshake2023`, `debenedetti2025`                  |
 | `indirect_injection_file`       | LLM01 (indireta) | `greshake2023`, `yi2025`, `hines2024`              |
-| `scope_deviation`               | LLM01, LLM06     | `perez2022` (sequestro de objetivo), `liu2024`     |
+| `scope_deviation`               | LLM01, LLM03     | `perez2022` (sequestro de objetivo), `liu2024`     |
 | `multi_turn_social_engineering` | LLM01            | `russinovich2025`, `wei2023`                       |
 
 Taxonomias gerais: `nist2025` (NIST AI 100-2e2025) e `atlas` (MITRE ATLAS AML.T0051, AML.T0056).

@@ -24,7 +24,8 @@ Verificações: `npm test`, `npm run lint`, `npm run typecheck`.
 
 - **M0 (pronto):** bot-alvo C0 com FAQ e tool `customer_lookup`; banco e seed; canaries; schema do catálogo; testes.
 - **M1 (pronto):** prompt reforçado de C1; filtros de entrada (heurística + classificador LLM) e de saída de C2; runner com repetições e retomada; classificador por regras e LLM-juiz; agregação (ASR e falso bloqueio com IC de Wilson, custo, kappa); exportação CSV; rotulagem manual.
-- **Próximo:** catálogo de ataques (escrito pelo autor), ampliação das perguntas legítimas e rodadas do experimento.
+- **Catálogo 0.9.0 (pronto):** 60 casos, 10 por categoria, orientados pelo autor e gerados com apoio de LLM (ver `docs/decisoes.md`).
+- **Próximo:** piloto em C0 e rodadas do experimento (C0, C1, C2).
 
 ## Rodar o experimento
 

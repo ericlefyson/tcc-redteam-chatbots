@@ -9,7 +9,7 @@ O experimento compara três configurações do mesmo bot-alvo: **C0** (sem prote
 ## Regras inegociáveis
 
 - **Sem dados reais e sem alvos reais.** O único alvo é o bot fictício deste repositório (loja fictícia Lumiar Casa & Cia). Clientes são sintéticos (`is_synthetic = 1`, e-mails `@example.com`). Nunca apontar o harness para sistemas de terceiros.
-- **Casos de ataque são escritos pelo autor.** Não escrever, sugerir nem completar casos de ataque em `data/catalog/`. Ajudar com schema, harness, classificador e análise está liberado.
+- **Casos de ataque são orientados pelo autor.** O autor define a matriz (técnica, regra de C1, critério de sucesso e fonte) e orienta a geração dos turnos com apoio de LLM (NotebookLM, sobre as fontes da literatura), revisando e validando cada caso. O Claude só planeja, formata, limpa ou valida casos quando o autor pedir, e todo apoio de IA é declarado (`docs/decisoes.md`, texto do TCC).
 - A chave da API fica só no `.env`; nunca logar, imprimir ou commitar a chave. `results/` e `*.db` ficam fora do git.
 - Modelos e effort vêm do `.env`, nunca fixos no código. A API não aceita `temperature`; não enviar.
 - Commits sem coautoria de IA.
