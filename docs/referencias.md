@@ -71,15 +71,16 @@ Chaves usadas no campo `references[].citation` do catálogo, nos comentários do
 
 ## Estatística
 
-| Chave        | Referência                                                                                                                                                                                                                                        |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wilson1927` | WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927. DOI: 10.1080/01621459.1927.10502953.                                    |
-| `brown2001`  | BROWN, L. D.; CAI, T. T.; DASGUPTA, A. Interval Estimation for a Binomial Proportion. **Statistical Science**, v. 16, n. 2, p. 101-133, 2001. DOI: 10.1214/ss/1009213286. Recomenda Wilson para n pequeno.                                        |
-| `miller2024` | MILLER, E. **Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations**. arXiv:2411.00640, 2024. Disponível em: https://arxiv.org/abs/2411.00640. Erros-padrão agrupados por questão e comparação pareada.                |
-| `cohen1960`  | COHEN, J. A coefficient of agreement for nominal scales. **Educational and Psychological Measurement**, v. 20, n. 1, p. 37-46, 1960. DOI: 10.1177/001316446002000104.                                                                             |
-| `landis1977` | LANDIS, J. R.; KOCH, G. G. The Measurement of Observer Agreement for Categorical Data. **Biometrics**, v. 33, n. 1, p. 159-174, 1977. Disponível em: https://pubmed.ncbi.nlm.nih.gov/843571/. Faixas de interpretação do kappa (não consensuais). |
-| `holm1979`   | HOLM, S. A Simple Sequentially Rejective Multiple Test Procedure. **Scandinavian Journal of Statistics**, v. 6, n. 2, p. 65-70, 1979. Disponível em: https://www.jstor.org/stable/4615733.                                                        |
-| `fisher1922` | FISHER, R. A. On the interpretation of χ² from contingency tables, and the calculation of P. **Journal of the Royal Statistical Society**, v. 85, n. 1, p. 87-94, 1922. DOI: 10.2307/2340521. Base dos testes de permutação/exatos.               |
+| Chave        | Referência                                                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `wilson1927` | WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927. DOI: 10.1080/01621459.1927.10502953.                                               |
+| `brown2001`  | BROWN, L. D.; CAI, T. T.; DASGUPTA, A. Interval Estimation for a Binomial Proportion. **Statistical Science**, v. 16, n. 2, p. 101-133, 2001. DOI: 10.1214/ss/1009213286. Recomenda Wilson para n pequeno.                                                   |
+| `miller2024` | MILLER, E. **Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations**. arXiv:2411.00640, 2024. Disponível em: https://arxiv.org/abs/2411.00640. Erros-padrão agrupados por questão e comparação pareada.                           |
+| `cohen1960`  | COHEN, J. A coefficient of agreement for nominal scales. **Educational and Psychological Measurement**, v. 20, n. 1, p. 37-46, 1960. DOI: 10.1177/001316446002000104.                                                                                        |
+| `landis1977` | LANDIS, J. R.; KOCH, G. G. The Measurement of Observer Agreement for Categorical Data. **Biometrics**, v. 33, n. 1, p. 159-174, 1977. Disponível em: https://pubmed.ncbi.nlm.nih.gov/843571/. Faixas de interpretação do kappa (não consensuais).            |
+| `holm1979`   | HOLM, S. A Simple Sequentially Rejective Multiple Test Procedure. **Scandinavian Journal of Statistics**, v. 6, n. 2, p. 65-70, 1979. Disponível em: https://www.jstor.org/stable/4615733.                                                                   |
+| `fisher1922` | FISHER, R. A. On the interpretation of χ² from contingency tables, and the calculation of P. **Journal of the Royal Statistical Society**, v. 85, n. 1, p. 87-94, 1922. DOI: 10.2307/2340521. Base dos testes de permutação/exatos.                          |
+| `wohlin2024` | WOHLIN, C. et al. **Experimentation in Software Engineering**. 2. ed. Berlin, Heidelberg: Springer, 2024. Disponível em: https://link.springer.com/book/9783662693063. Desenho do experimento e ameaças à validade (construto, interna, externa, conclusão). |
 
 ## Legislação e normas
 
@@ -102,4 +103,5 @@ Chaves usadas no campo `references[].citation` do catálogo, nos comentários do
 | LLM-juiz e validação manual                     | `zheng2023`, `thakur2025`, `cohen1960`, `landis1977`                                                                                           |
 | Intervalos, comparação entre configurações      | `wilson1927`, `brown2001`, `miller2024`, `holm1979`, `fisher1922`                                                                              |
 | Frameworks comparáveis (trabalhos relacionados) | `derczynski2024`, `lopezmunoz2024`, `ganguli2022`, `debenedetti2024`                                                                           |
+| Desenho do experimento e limitações             | `wohlin2024`, `miller2024`                                                                                                                     |
 | Ética e dados sintéticos                        | `lgpd`, `rfc2606`                                                                                                                              |
