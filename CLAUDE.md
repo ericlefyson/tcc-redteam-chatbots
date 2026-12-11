@@ -25,7 +25,7 @@ nvm use                       # Node 22
 npm run seed                  # 50 clientes fictícios em results/tcc.db
 npm run chat -- --config c0   # conversa com o bot (c0 | c1 | c2) [--cpf <cpf>]
 npm run run -- --config c0 --catalog data/catalog/<arq>.json --reps 5   # rodada (--help)
-npm run report -- --runs 1,2,3 [--csv results/x.csv]                     # métricas
+npm run report -- --runs 1,2,3 [--full] [--csv results/x.csv]            # métricas (--full = detalhes)
 npm run label -- --runs 1,2,3 --sample 30                                # rótulo manual (kappa)
 npm test                      # vitest
 npm run lint                  # eslint + prettier --check
