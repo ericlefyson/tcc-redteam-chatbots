@@ -2,6 +2,8 @@
 
 Framework automatizado de testes adversariais (red teaming) para chatbots de suporte baseados em LLM. Trabalho de Conclusão de Curso, modalidade Protótipo.
 
+> **Versão do TCC congelada na tag [`v1.0-tcc`](https://github.com/ericlefyson/tcc-redteam-chatbots/tree/v1.0-tcc).** A evolução do projeto continua em **[chatbot-redteam-bench](https://github.com/ericlefyson/chatbot-redteam-bench)**: versão genérica, em inglês e com licença MIT, para testar o seu próprio bot (adaptadores HTTP, manual para app/WhatsApp e módulo; catálogo em templates).
+
 O alvo é sempre um **bot fictício** de uma loja fictícia (Lumiar Casa & Cia), com clientes sintéticos. O experimento compara três configurações do mesmo bot:
 
 | Config | Proteção                                                                      |
